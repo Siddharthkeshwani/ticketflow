@@ -1,0 +1,45 @@
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { Layers3, LogOut } from 'lucide-react'
+import { Link, Outlet } from 'react-router-dom'
+import { toast } from 'sonner'
+import { useAuth } from '../hooks/use-auth'
+import { api } from '../lib/api'
+import { initials } from '../lib/format'
+import { supabase } from '../lib/supabase'
+import type { Profile } from '../types/api'
+import { Badge } from './ui/Badge'
+import { Button } from './ui/Button'
+import { ErrorState } from './ui/ErrorState'
+import { Spinner } from './ui/Spinner'
+
+export function AppShell() {
+  const { session } = useAuth()
+  const [signingOut, setSigningOut] = useState(false)
+  const profile = useQuery({ queryKey: ['me', session?.user.id],
+    queryFn: ({ signal }) => api<Profile>('/me', { signal }), enabled: !!session })
+
+  async function signOut() {
+    setSigningOut(true)
+    try {
+      const result = await supabase?.auth.signOut({ scope: 'local' })
+      if (result?.error) toast.error('Could not sign out. Try again.')
+    } finally { setSigningOut(false) }
+  }
+
+  return <>
+    <header className="app-header"><div className="header-inner">
+      <Link className="brand" to="/"><span className="brand-mark"><Layers3 size={20} /></span>TicketFlow</Link>
+      <div className="header-user">
+        {profile.data && <><span className="avatar" aria-hidden>{initials(profile.data.full_name)}</span>
+          <span className="profile-name">{profile.data.full_name}</span><Badge>{profile.data.role}</Badge></>}
+        <Button variant="ghost" onClick={signOut} busy={signingOut}><LogOut size={17} /> <span>Sign out</span></Button>
+      </div>
+    </div></header>
+    <main className="workspace">
+      {profile.isPending && <div className="center"><Spinner label="Loading profile" /></div>}
+      {profile.isError && <ErrorState message="Could not load your profile." retry={() => void profile.refetch()} />}
+      {profile.data && <Outlet context={profile.data} />}
+    </main>
+  </>
+}
