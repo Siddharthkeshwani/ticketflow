@@ -8,13 +8,21 @@ from ..errors import forbidden, missing, validation
 from ..schemas.common import Profile
 from ..schemas.task import TaskCreate, TaskStatus, TaskUpdate, TaskListParams
 
-TASK_SELECT = "*,project:projects(key,owner_id),assignee:profiles!tasks_assignee_id_fkey(id,full_name),reporter:profiles!tasks_reporter_id_fkey(id,full_name),subtasks(*)"
+TASK_SELECT = (
+    "id,project_id,number,title,description,status,priority,reporter_id,assignee_id,"
+    "due_date,ai_generated,ai_draft_id,created_at,updated_at,project:projects(key),"
+    "assignee:profiles!tasks_assignee_id_fkey(id,full_name),"
+    "reporter:profiles!tasks_reporter_id_fkey(id,full_name),"
+    "subtasks(id,task_id,title,is_done,position,created_at,updated_at)"
+)
 
 
 def task_result(row: dict):
-    row["key"] = f"{row['project']['key']}-{row['number']}"
-    row["subtasks"].sort(key=lambda step: (step["position"], step["id"]))
-    return row
+    task = row.copy()
+    project = task.pop("project")
+    task["key"] = f"{project['key']}-{task['number']}"
+    task["subtasks"] = sorted(task["subtasks"], key=lambda step: (step["position"], step["id"]))
+    return task
 
 
 def get_task(task_id: UUID):
