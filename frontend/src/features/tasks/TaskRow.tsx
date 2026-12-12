@@ -17,11 +17,13 @@ export function TaskRow({ task, project, profile, expanded, onToggle, onEdit, on
   const panel = 'task-' + task.id
   return <article className="task-card">
     <div className="task-row">
-      <button type="button" className="task-toggle" aria-expanded={expanded} aria-controls={panel}
-        aria-label={(expanded ? 'Collapse ' : 'Expand ') + task.key + ' ' + task.title} onClick={onToggle}>
-        <ChevronRight className={expanded ? 'expanded' : ''} size={19} aria-hidden />
-        <span><span className="task-key">{task.key}</span><strong>{task.title}</strong></span>
-      </button>
+      <h2 className="task-row-title">
+        <button type="button" className="task-toggle" aria-expanded={expanded} aria-controls={panel}
+          aria-label={(expanded ? 'Collapse ' : 'Expand ') + task.key + ' ' + task.title} onClick={onToggle}>
+          <ChevronRight className={expanded ? 'expanded' : ''} size={18} aria-hidden />
+          <span><span className="task-key">{task.key}</span><strong>{task.title}</strong></span>
+        </button>
+      </h2>
       <div className="task-row-meta">
         <PriorityBadge priority={task.priority} />
         <span className="row-assignee">{task.assignee && <span className="avatar" aria-hidden>{initials(task.assignee.full_name)}</span>}

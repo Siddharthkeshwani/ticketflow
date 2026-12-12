@@ -47,7 +47,7 @@ export function CreateProjectModal({ onClose, project }: { onClose: () => void; 
     <form className="form-stack" onSubmit={submit}>
       <label>Project key<Input autoFocus={!project} required value={key} disabled={Boolean(project)}
         onChange={event => setKey(event.target.value.toUpperCase())} maxLength={6} placeholder="PAY" />
-        {!project && <small>2–6 characters. Start with a letter and use uppercase letters or digits.</small>}</label>
+        {!project && <small>2 to 6 characters. Start with a letter and use uppercase letters or digits.</small>}</label>
       <label>Name<Input autoFocus={Boolean(project)} required minLength={2} maxLength={80} value={name}
         onChange={event => setName(event.target.value)} /></label>
       <label>Description<Textarea maxLength={500} value={description} onChange={event => setDescription(event.target.value)} /></label>

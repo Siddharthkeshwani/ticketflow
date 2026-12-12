@@ -42,11 +42,13 @@ export default function ProjectsPage() {
   })
 
   return <>
-    <div className="page-heading"><div><h1>Projects</h1><p className="muted">Browse projects and track the work in each one.</p></div>
-      <Button onClick={() => setCreate(true)}><Plus size={18} /> New project</Button></div>
-    <label className="search-field"><Search size={18} aria-hidden />
-      <Input type="search" aria-label="Search projects" placeholder="Search projects" maxLength={200}
-        value={search} onChange={event => setSearch(event.target.value)} /></label>
+    <div className="page-heading"><div><h1>Projects</h1><p className="muted">Browse projects and track the work in each one.</p></div></div>
+    <div className="index-tools">
+      <label className="search-field"><Search size={18} aria-hidden />
+        <Input type="search" aria-label="Search projects" placeholder="Search projects" maxLength={200}
+          value={search} onChange={event => setSearch(event.target.value)} /></label>
+      <Button onClick={() => setCreate(true)}><Plus size={18} aria-hidden /> New project</Button>
+    </div>
     {projects.isPending && <Skeleton kind="card" count={3} />}
     {projects.isError && <ErrorState message="Could not load projects." retry={() => void projects.refetch()} />}
     {projects.data && <>

@@ -33,8 +33,9 @@ function DraftUsage({ remaining }: { remaining: number }) {
   if (!usage.data) return null
   const { used_last_minute, limit_minute, used_today, limit_day } = usage.data
   return <div className="muted usage" aria-live="off">
-    {used_last_minute}/{limit_minute} this minute · {used_today}/{limit_day} in 24 hours
-    {remaining > 0 && <> · Try again in {remaining}s</>}
+    <span>{used_last_minute}/{limit_minute} this minute</span>
+    <span>{used_today}/{limit_day} in 24 hours</span>
+    {remaining > 0 && <span>Try again in {remaining}s</span>}
   </div>
 }
 

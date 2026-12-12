@@ -99,7 +99,7 @@ function ProjectWorkspace({ projectId }: { projectId: string }) {
   return <>
     <Link className="back-link" to="/"><ArrowLeft size={17} /> Projects</Link>
     <div className="page-heading">
-      <div><Badge tone="accent">{data.key}</Badge><h1>{data.name}</h1>
+      <div><div className="project-title"><h1>{data.name}</h1><Badge>{data.key}</Badge></div>
         {data.description && <p className="muted">{data.description}</p>}</div>
       <Button onClick={() => setCreate(true)}><Plus size={18} /> New task</Button>
     </div>
