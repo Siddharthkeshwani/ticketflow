@@ -60,6 +60,9 @@ def main():
         if model_enabled and case["category"] in {"normal", "vague", "sql_literal", "hinglish", "harmful"}:
             time.sleep(2.5)
 
+    ratio = passed / len(cases)
+    print(f"{passed}/{len(cases)} model and guardrail cases passed ({ratio:.1%}).", flush=True)
+
     settings = get_settings()
     if settings.errors():
         print("SKIP tasks-table verification: Supabase configuration is missing.")
@@ -70,8 +73,6 @@ def main():
         except Exception as exc:
             print("FAIL tasks table verification (" + type(exc).__name__ + ").")
             return 1
-    ratio = passed / len(cases)
-    print(f"{passed}/{len(cases)} passed ({ratio:.1%})")
     return 0 if ratio >= 0.90 else 1
 
 
